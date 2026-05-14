@@ -11,8 +11,8 @@ class Categoria(Model):
     descripcion = Column(Text, nullable=True)
     imagen = Column(ImageColumn(size=(300,300,True)))
     estado = Column(Boolean, nullable=True)
-    creado_en = Column(DateTime, default=datetime.UTC ,nullable=False)
-    actualizado_en = Column(DateTime, default=datetime.UTC, onupdate= datetime.UTC, nullable=False)
+    creado_en = Column(DateTime, default=datetime.datetime.utcnow, nullable=False)
+    actualizado_en = Column(DateTime, default=datetime.datetime.utcnow, onupdate=datetime.datetime.utcnow, nullable=False)
     
     productos = relationship(
         "Producto",
